@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Gestor de Tareas - Yinet</title>
+
+<style>
+body{
+    font-family: 'Segoe UI', sans-serif;
+    background:#a580b9;
+    text-align:center;
+}
+
+.caja{
+    background:rgb(255, 255, 255);
+    width:320px;
+    margin:60px auto;
+    padding:20px;
+    border-radius:10px;
+    border:2px solid #a9d3ff;
+}
+
+input, select{
+    width:200px;
+    padding:6px;
+    margin:6px;
+    border:1px solid #99c9ff;
+    border-radius:5px;
+}
+
+button{
+    padding:6px 12px;
+    margin:4px;
+    background:#a9d3ff;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.tarea{
+    background:#e5f2ff;
+    margin-top:8px;
+    padding:6px;
+    border-radius:5px;
+    border:1px solid #bcdfff;
+}
+</style>
+</head>
+
+< <div class="caja" id="login">
+
+    <h2> Organiza tus tareas</h2>
+
+    <input type="email" id="email" placeholder="Correo"><br>
+
+    <input type="password" id="password" placeholder="Contraseña"><br>
+
+    <button onclick="login()">Entrar</button>
+
+    <button onclick="registro()">Registrarme</button>
+
+    <p id="mensaje"></p>
+
+</div>
+
+<!-- ================= CRUD ================= -->
+<div class="caja" id="crud" style="display:none;">
+
+    <h2> Mis Actividades</h2>
+
+    <input type="text" id="titulo" placeholder="Escribe una tarea"><br>
+
+    <select id="estado">
+        <option value="Por hacer">Por hacer</option>
+<option value="En proceso">En proceso</option>
+<option value="Finalizada">Finalizada</option>
+    </select><br>
+
+    <button onclick="crearTarea()">Agregar</button>
+
+    <div id="lista"></div>
+
+</div>
+
+<script>
+
+// ================= LOGIN =================
+function login() {
+
+    const correo = document.getElementById("email").value;
+
+    const clave = document.getElementById("password").value;
+
+    fetch('/login', {
+
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+
+        body: JSON.stringify({
+            email: correo,
+            password: clave
+        })
+    })
+
+    .then(res => res.json())
+
+    .then(data => {
+
+        if (data.mensaje) {
+
+            document.getElementById("login").style.display = "none";
+
+            document.getElementById("crud").style.display = "block";
+
+            cargarTareas();
+
+        } else {
+
+            document.getElementById("mensaje").innerText = data.error;
+        }
+    });
+}
+
+// ================= REGISTRO =================
+function registro() {
+
+    const correo = document.getElementById("email").value;
+
+    const clave = document.getElementById("password").value;
+
+    fetch('/registro', {
+
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+
+        body: JSON.stringify({
+            email: correo,
+            password: clave
+        })
+    })
+
+    .then(res => res.json())
+
+    .then(data => {
+
+        document.getElementById("mensaje").innerText =
+        data.mensaje || data.error;
+    });
+}
+
+// ================= CARGAR TAREAS =================
+function cargarTareas() {
+
+    fetch('/tareas', {
+        credentials: 'include'
+    })
+
+    .then(res => {
+        if (!res.ok) {
+            document.getElementById('mensaje').innerText = 'Debes iniciar sesión';
+            document.getElementById('login').style.display = 'block';
+            document.getElementById('crud').style.display = 'none';
+            throw new Error('No autorizado');
+        }
+        return res.json();
+    })
+
+    .then(tareas => {
+
+        const lista = document.getElementById("lista");
+
+        lista.innerHTML = '';
+
+        tareas.forEach(t => {
+
+            lista.innerHTML += `
+            <div class="tarea">
+                ${t.titulo} - ${t.estado}
+
+                <button onclick="eliminar(${t.id})">
+                    Eliminar
+                </button>
+            </div>
+            `;
+        });
+    });
+}
+
+// ================= CREAR =================
+function crearTarea() {
+
+    const titulo = document.getElementById("titulo").value;
+
+    const estado = document.getElementById("estado").value;
+
+    fetch('/tareas', {
+
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+
+        body: JSON.stringify({
+            titulo,
+            estado
+        })
+    })
+
+    .then(() => {
+
+        document.getElementById("titulo").value = '';
+
+        cargarTareas();
+    });
+}
+
+// ================= ELIMINAR =================
+function eliminar(id) {
+
+    fetch('/tareas/' + id, {
+
+        method: 'DELETE',
+        credentials: 'include'
+    })
+
+    .then(() => {
+
+        cargarTareas();
+    });
+}
+
+</script>
+
+</body>
+</html>
