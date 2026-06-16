@@ -7,7 +7,7 @@
     "start": "node server.js"
   },
   "keywords": [],
-  "author": "Yinet Alvarez",
+  "author": "ruby almonte",
   "license": "ISC",
   "dependencies": {
     "bcrypt": "^6.0.0",

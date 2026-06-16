@@ -1,13 +1,14 @@
+// ...existing code...
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Gestor de Tareas - Yinet</title>
+<title>Gestor de Tareas - ruby</title>
 
 <style>
 body{
     font-family: 'Segoe UI', sans-serif;
-    background:#a580b9;
+    background:#c71b1b;
     text-align:center;
 }
 
@@ -17,24 +18,25 @@ body{
     margin:60px auto;
     padding:20px;
     border-radius:10px;
-    border:2px solid #a9d3ff;
+    border:2px solid #eae198;
 }
 
 input, select{
     width:200px;
     padding:6px;
     margin:6px;
-    border:1px solid #99c9ff;
+    border:1px solid #f2e99a;
     border-radius:5px;
 }
 
 button{
     padding:6px 12px;
     margin:4px;
-    background:#a9d3ff;
+    background:#eeeeee;
     border:none;
     border-radius:5px;
     cursor:pointer;
+    color: #000;
 }
 
 .tarea{
@@ -44,10 +46,28 @@ button{
     border-radius:5px;
     border:1px solid #bcdfff;
 }
+
+/* Estilos específicos para el CRUD en rojo */
+#crud {
+    background: #fff0f0;
+    border-color: #ff8080;
+}
+#crud h2 {
+    color: #b30000;
+}
+#crud button{
+    background: #ff4d4d;
+    color: #fff;
+}
+#crud .tarea{
+    background: #ffe5e5;
+    border-color: #ffc4c4;
+}
 </style>
 </head>
+<body>
 
-< <div class="caja" id="login">
+<div class="caja" id="login">
 
     <h2> Organiza tus tareas</h2>
 
@@ -72,8 +92,8 @@ button{
 
     <select id="estado">
         <option value="Por hacer">Por hacer</option>
-<option value="En proceso">En proceso</option>
-<option value="Finalizada">Finalizada</option>
+        <option value="En proceso">En proceso</option>
+        <option value="Finalizada">Finalizada</option>
     </select><br>
 
     <button onclick="crearTarea()">Agregar</button>
@@ -240,3 +260,4 @@ function eliminar(id) {
 
 </body>
 </html>
+// ...existing code...
